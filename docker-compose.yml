@@ -37,7 +37,7 @@ services:
   # S3-compatible object storage for ID documents (dev only; prod uses AWS S3 ap-south-1 or R2).
   # RustFS replaces MinIO, whose images are no longer published on Docker Hub or Quay.
   s3:
-    image: rustfs/rustfs:1.0.4
+    image: rustfs/rustfs:1.0.7
     environment:
       RUSTFS_ACCESS_KEY: ninno
       RUSTFS_SECRET_KEY: ninno-dev-secret
@@ -56,7 +56,7 @@ services:
 
   # Creates the private bucket once storage is healthy. Buckets are private by default.
   s3-init:
-    image: rustfs/rustfs:1.0.4
+    image: rustfs/rustfs:1.0.7
     depends_on:
       s3:
         condition: service_healthy
